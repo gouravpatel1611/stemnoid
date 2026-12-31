@@ -2,19 +2,20 @@ import { useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { same } from "@/shared/lib/text";
 
-const rank = (text, q) => { const t = text.toLowerCase(); return t === q ? 0 : t.startsWith(q) ? 1 : t.includes(q) ? 2 : 9; };
+const rank = (o, q) => { const t = o.value.toLowerCase(); return t === q ? 0 : t.startsWith(q) ? 1 : t.includes(q) ? 2 : o.also?.includes(q) ? 3 : 9; };
 
-// A text box with a type-to-choose list. options: [{ value, group? }].
+// A text box with a type-to-choose list. options: [{ value, group?, also?, hint? }]; also = other words that find it.
+// onPick(name), when given, gets a choice from the list instead of onChange.
 // onCreate(text) may open a form and resolve with the new name; onNext moves on after Enter.
-export function Combobox({ value, onChange, options, onCreate, noun, onNext, ...input }) {
+export function Combobox({ value, onChange, options, onCreate, onPick, noun, onNext, ...input }) {
   const id = useId(), ref = useRef(null), listRef = useRef(null), hush = useRef(false);
   const [open, setOpen] = useState(false), [typing, setTyping] = useState(false), [active, setActive] = useState(-1), [place, setPlace] = useState({});
 
   const items = useMemo(() => {
     if (!open) return [];
     const q = typing ? value.trim().toLowerCase() : "";
-    let found = options.filter(o => rank(o.value, q) < 9);
-    if (q) found = found.sort((a, b) => rank(a.value, q) - rank(b.value, q)).map(o => ({ value: o.value }));
+    let found = options.filter(o => rank(o, q) < 9);
+    if (q) found = found.sort((a, b) => rank(a, q) - rank(b, q)).map(o => ({ value: o.value, hint: o.hint }));
     if (onCreate) found = [...found, { create: true, value: q && !found.some(o => same(o.value, q)) ? value.trim() : "" }];
     return found;
   }, [open, options, value, typing, onCreate]);
@@ -44,7 +45,7 @@ export function Combobox({ value, onChange, options, onCreate, noun, onNext, ...
       hush.current = true; name = await onCreate(item.value); hush.current = false;
       if (!name) return;
     }
-    onChange(name); if (onward) onNext?.(ref.current);
+    (onPick || onChange)(name); if (onward) onNext?.(ref.current);
   }
   function keyDown(e) {
     if (e.key === "ArrowDown" || e.key === "ArrowUp") {
@@ -55,7 +56,7 @@ export function Combobox({ value, onChange, options, onCreate, noun, onNext, ...
   }
   function typed(e) {
     const q = e.target.value.trim().toLowerCase();
-    onChange(e.target.value); setTyping(true); setOpen(true); setActive(q && options.some(o => rank(o.value, q) < 9) ? 0 : -1);
+    onChange(e.target.value); setTyping(true); setOpen(true); setActive(q && options.some(o => rank(o, q) < 9) ? 0 : -1);
   }
 
   return <>
@@ -66,7 +67,7 @@ export function Combobox({ value, onChange, options, onCreate, noun, onNext, ...
         {items.map((o, i) => [
           o.group && o.group !== items[i - 1]?.group && <li key={"g" + i} className="group-label" role="presentation">{o.group}</li>,
           <li key={i} id={`${id}-${i}`} role="option" aria-selected={i === active} className={o.create ? "create" : undefined} onClick={() => choose(o)}>
-            {!o.create ? o.value : o.value ? `Add “${o.value}” as a new ${noun}` : `Add a new ${noun}`}
+            {!o.create ? <>{o.value}{o.hint && <span className="hint">{o.hint}</span>}</> : o.value ? `Add “${o.value}” as a new ${noun}` : `Add a new ${noun}`}
           </li>
         ])}
       </ul>, document.body)}
