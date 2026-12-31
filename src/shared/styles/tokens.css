@@ -1,0 +1,33 @@
+/* Every colour in the app. Light is the default (and is used for printing); dark is below. */
+:root {
+  --bg: #eef3fd; --dot: rgb(42 98 238 / .16); --panel: #fff; --mist: #f5f8ff; --hover: #e2ebff; --bar: #fff;
+  --line: #cfdaf2; --edge: #8ba3dc; --field: #7186bb; --ink: #0d1a42; --soft: #4a5a87;
+  --fill: #2a62ee; --on-fill: #fff; --link: #1f4fd0; --brand: #2a62ee;
+  --accent: #086a9e; --tint: #e2ebff;
+  --act: #2a62ee; --on-act: #fff; --act-hover: #1b47bd; --glow: rgb(42 98 238 / .32); --board: #c4d6ff;
+  --gold: #f6c756; --red: #f4483f; --led-off: #d9a3aa; --green: #37c978; --pale: #a9c4ff; --chip: #dbe6ff; --art: #f1f5ff;
+  --outline: #14265f; --trace: #2a62ee; --trace-off: #93a9da;
+  --deep: #f8faff; --code-bar: #e6edfe; --code-now: #d3e0ff; --k: #1f4fd0; --n: #8a5000; --s: #0d6b3d; --c: #566590;
+  --ground: #56658f; --power: #d3352b;
+  --amber: #fff0cc; --on-amber: #573a00; --ok: #d6f5e4; --on-ok: #0c5e37; --danger: #b3261e; --danger-soft: #fde3e1;
+  --shadow: rgb(20 38 95 / .24);
+  --cut: 6px 22px 6px 22px;
+  --head: "Chakra Petch", "Segoe UI", sans-serif; --body: "Lexend", "Segoe UI", sans-serif; --mono: "JetBrains Mono", Consolas, monospace;
+  color-scheme: light;
+}
+@media screen {
+  :root[data-theme=dark] {
+    --bg: #070c20; --dot: rgb(130 160 240 / .15); --panel: #0e1737; --mist: #0b1330; --hover: #16224d; --bar: #090f26;
+    --line: #22305f; --edge: #40589c; --field: #5b70ad; --ink: #e9efff; --soft: #a9b7de;
+    --link: #8fb4ff; --brand: #6c9bff;
+    --accent: #5ce1ff;
+    --act: #5ce1ff; --on-act: #04122e; --act-hover: #fff; --glow: rgb(60 140 255 / .4); --board: #1c3f9f;
+    --red: #ff5148; --led-off: #8d2f45; --pale: #bcd0ff; --chip: #182a66; --art: #0a1436;
+    --outline: #fff; --trace: #7fa6ff; --trace-off: #5572bd;
+    --deep: #0a1130; --code-bar: #101b45; --code-now: #1a2f70; --k: #a9c6ff; --n: #f6c756; --s: #93e6b5; --c: #b4c0e0;
+    --ground: #b9c6ee; --power: #ff6b61;
+    --amber: #33290f; --on-amber: #ffe5ad; --ok: #0f3a30; --on-ok: #7df0bd; --danger: #ff948c; --danger-soft: #4d1f2a;
+    --shadow: #000;
+    color-scheme: dark;
+  }
+}

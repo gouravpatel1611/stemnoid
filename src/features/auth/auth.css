@@ -1,0 +1,3 @@
+.gate { width: min(440px, 100% - 32px); margin: 0 auto; padding-top: min(14vh, 120px); } .gate-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+.gate h1 { font-size: 1.6rem; margin-bottom: 18px; } .gate .box { padding: 28px; outline: 0; } .gate .box p { margin: 0 0 18px; overflow-wrap: anywhere; } .login { display: grid; gap: 16px; } .gate .login p { margin: 0; } .login p:empty { display: none; }
+.uid { margin-bottom: 18px; }

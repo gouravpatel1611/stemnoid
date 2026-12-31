@@ -1,0 +1,30 @@
+/* Admin look: plain surfaces, one blue, soft corners. The website keeps the circuit-board look. */
+:root[data-area=admin] {
+  --bg: #f4f6fb; --panel: #fff; --mist: #f7f9fd; --hover: #edf1f9; --bar: #fff; --tint: #e6eeff;
+  --line: #e0e6f2; --edge: #b9c6e2; --field: #8290b3; --ink: #18213c; --soft: #56617f;
+  --act: #2a62ee; --on-act: #fff; --act-hover: #1f4fcb; --glow: transparent; --accent: #2558d8; --deep: #fff; --art: #f1f5ff;
+  --shadow: rgb(24 33 60 / .18); --cut: 14px; --head: var(--body);
+}
+@media screen {
+  :root[data-area=admin][data-theme=dark] {
+    --bg: #11151f; --panel: #1a202d; --mist: #161b27; --hover: #242c3d; --bar: #151a25; --tint: #1f3057;
+    --line: #2b3447; --edge: #44506b; --field: #64718f; --ink: #e8ecf5; --soft: #a5aec3;
+    --act: #3268ee; --on-act: #fff; --act-hover: #2456d6; --link: #94b6ff; --accent: #8fb2ff; --deep: #131824; --art: #141b2c;
+    --shadow: rgb(0 0 0 / .5);
+  }
+}
+[data-area=admin] {
+  & body { background: var(--bg); }
+  & :is(h1, h2, h3) { font-weight: 600; letter-spacing: -.015em; }
+  & .view h1 { font-size: 1.8rem; } & .view h2 { font-size: 1.15rem; } & .view .stick h1 { font-size: 1.4rem; }
+  & .btn, & .add { border-radius: 9px; font-weight: 500; } & .btn:hover:enabled, & a.btn:hover { box-shadow: none; }
+  & .add { border: 1px solid var(--edge); } & .input, & .drop, & .ctable, & .bulk, & .warn { border-radius: 9px; } & .input { border-width: 1px; }
+  & :is(.combo, .menu div) { border: 1px solid var(--line); border-radius: 12px; } & :is(.combo [role=option], .menu button) { border-radius: 8px; } & .acts > *, & .menu summary { border-radius: 8px; }
+  & dialog { border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 24px 70px var(--shadow); } & dialog h2 { font-size: 1.25rem; }
+  & .toast { background: #20283a; border: 0; border-radius: 12px; }
+  & .box, & .rows, & .stats div { box-shadow: 0 1px 2px rgb(24 33 60 / .05); }
+  & .list.big { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; } & .list.big li { padding: 12px 18px; } & .list li:last-child { border-bottom: 0; }
+  & .tag { border-radius: 20px; } & .tag::before { box-shadow: none; } & .prow:first-child { border-radius: 14px 14px 0 0; } & .prow:last-child { border-radius: 0 0 14px 14px; } & .prow:only-child { border-radius: 14px; } & .thumb .art { border-radius: 8px; }
+  & .stats .mi { display: grid; place-items: center; right: 16px; top: 16px; width: 40px; height: 40px; font-size: 1.35rem; background: var(--tint); border-radius: 11px; } & .stats dd { font-size: 2.2rem; font-weight: 600; } & .stats div:hover { border-color: var(--edge); }
+  & .track { height: 10px; } & .track i { background: var(--fill); }
+}

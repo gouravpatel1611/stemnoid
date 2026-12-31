@@ -1,27 +1,42 @@
-# STEMNOID — Arduino Learning Website
+# STEMNOID version 2
 
-Starter UI based on the supplied 9-page phone/desktop blueprint. This is a frontend prototype with demo data only. Firebase/backend and real admin authentication are intentionally not connected yet.
+Arduino projects website with an admin dashboard. React + Vite.
 
-## Run locally
-1. Install Node.js LTS.
-2. Open this folder in VS Code.
-3. Run `npm install`
-4. Run `npm run dev` and open the local URL printed in the terminal.
-5. Run `npm run build` to check the production build.
+```
+npm install      first time only
+npm run dev      open http://localhost:4173 (admin: /admin)
+npm run build    makes the dist folder for hosting
+```
 
-## Current UI
-- Responsive desktop and mobile layouts
-- Dark/light theme toggle (saved in localStorage)
-- Home, Learn, project archive, project details, lecture pages, course details and demo admin area
-- YouTube embed support using a video ID or common YouTube URL
-- Demo content lives in `src/data/`
+## Folders
 
-## Important prototype limitations
-- Admin pages are a UI preview, not secured. Do not publish this as a real admin system until backend authentication and authorization rules are implemented.
-- Forms currently provide frontend feedback only; changes are not saved to a database.
-- Uploading videos is not supported; paste a YouTube URL in the future admin form.
+```
+src/
+  app/                  routes, website layout, admin layout
+  data/                 where data is kept: Firebase, or this browser until Firebase is set up
+  features/
+    home/               hero and live LED demo
+    projects/           project cards, search, project page
+    wiring/             diagram drawn from the wiring tables
+    theme/              light and dark mode
+    auth/               admin sign in
+    dashboard/          admin: overview
+    project-admin/      admin: project list, filters, bulk actions
+    project-editor/     admin: add and edit a project
+    categories/         admin: categories
+    component-library/  admin: components and their pins
+    backup/             admin: download and restore
+  shared/               buttons, dialog, dropdown, helpers, styles
+```
 
-## Structure
-- `src/features/*`: feature-specific pages/components/services/utils
-- `src/components`, `src/context`, `src/utils`: shared UI and app-wide logic
-- `src/data`: mock data, easy to replace with API/Firebase services later
+- Colours for both themes are in `src/shared/styles/tokens.css`; the admin has its own in `src/app/admin-theme.css`.
+
+## Firebase
+
+1. Paste the web app config into `src/data/firebase-config.js`.
+2. Turn on Authentication > Email/Password and add one user: the admin.
+3. Create a Firestore database (Standard edition, production mode).
+4. Put the admin's User UID into `firestore.rules`, then publish those rules in Firestore > Rules.
+5. Open `/admin`, sign in, and choose "Copy to Firebase" to move the projects from this browser.
+
+Until step 1 is done, data stays in the browser and `/admin` opens without a password, on your own computer only.

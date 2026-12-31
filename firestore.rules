@@ -1,0 +1,28 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Firebase console > Authentication > Users > copy "User UID" of the admin
+    function isAdmin() {
+      return request.auth != null && request.auth.uid in ['1Zo8xoZQULbuotQAiReiXeu27Qj1'];
+    }
+    match /projects/{id} {
+      allow read: if isAdmin() || resource.data.status == 'published';
+      allow write: if isAdmin();
+    }
+    match /images/{id} {
+      allow get: if isAdmin() || resource.data.public == true;
+      allow list, write: if isAdmin();
+    }
+    match /categories/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /components/{id} {
+      allow read, write: if isAdmin();
+    }
+    // The site reads this to find out whether the signed-in person is the admin
+    match /admin/check {
+      allow get: if isAdmin();
+    }
+  }
+}
